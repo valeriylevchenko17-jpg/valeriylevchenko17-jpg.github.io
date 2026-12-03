@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ponimo — чує питання, одразу відповідає</title>
+<meta name="description" content="Ponimo слухає звук комп’ютера — дзвінки, YouTube, подкасти, лекції — сам знаходить питання в розмові й відповідає за секунду. Безкоштовно для Windows.">
+<meta property="og:title" content="Ponimo — чує питання, одразу відповідає">
+<meta property="og:description" content="ChatGPT — ти питаєш. Ponimo — чує сам. Відповіді на будь-які питання з дзвінків, відео й подкастів — без рук.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ponimo.app/og.png">
+<meta property="og:url" content="https://ponimo.app/uk/">
+<link rel="canonical" href="https://ponimo.app/uk/">
+<link rel="alternate" hreflang="ru" href="https://ponimo.app/">
+<link rel="alternate" hreflang="uk" href="https://ponimo.app/uk/">
+<link rel="alternate" hreflang="x-default" href="https://ponimo.app/">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" href="../favicon.ico">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#C6F36B;--ink:#0B0F1A;--bg:#0B0F1A;--panel:#111318;--card:#151922;--line:#232836;--text:#fff;--body:#C9D0DE;--muted:#8A93A8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--lime)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mk{background:linear-gradient(176deg,transparent 8%,var(--lime) 10%,var(--lime) 90%,transparent 93%);color:var(--ink);padding:0 .18em;border-radius:6px 3px 7px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ul{background:linear-gradient(transparent 68%,rgba(198,243,107,.55) 68%);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font:700 22px 'Space Grotesk',Inter,sans-serif}
+.logo b{color:var(--lime)}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,15,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
+nav .links{display:flex;gap:24px;margin-left:auto}
+nav .links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;font-weight:700;flex-shrink:0}
+.lang a{padding:7px 10px;color:var(--muted);text-decoration:none;letter-spacing:.04em}
+.lang a:hover{color:#fff}
+.lang a.on{background:var(--lime);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 22px;border-radius:14px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(198,243,107,.25);color:var(--ink)}
+.btn.small{padding:9px 16px;border-radius:11px;font-size:15px}
+.btn.ghost{background:transparent;color:#fff;border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--lime);box-shadow:none}
+.hero{padding:84px 0 40px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--lime);background:rgba(198,243,107,.08);border:1px solid rgba(198,243,107,.25);padding:6px 14px;border-radius:99px}
+.wave{display:inline-flex;gap:3px;align-items:center}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--lime);animation:w 1s ease-in-out infinite}
+.wave i:nth-child(1){height:8px}.wave i:nth-child(2){height:14px;animation-delay:.15s}.wave i:nth-child(3){height:10px;animation-delay:.3s}.wave i:nth-child(4){height:16px;animation-delay:.45s}
+@keyframes w{50%{transform:scaleY(.45)}}
+h1{font:700 clamp(40px,6.4vw,76px)/1.05 'Space Grotesk',Inter,sans-serif;color:#fff;letter-spacing:-.02em;margin:22px auto 20px;max-width:900px}
+.lead{font-size:clamp(18px,2vw,21px);max-width:690px;margin:0 auto 32px;color:var(--body)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.shot{margin:56px auto 0;max-width:1060px;border-radius:20px;border:1px solid var(--line);overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6),0 0 0 8px rgba(198,243,107,.05)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:88px 0}
+h2{font:700 clamp(30px,4vw,46px)/1.12 'Space Grotesk',Inter,sans-serif;color:#fff;letter-spacing:-.015em;margin:0 0 16px}
+.sub{color:var(--muted);max-width:640px;margin:0 0 44px}
+.center{text-align:center}.center .sub,.sub.center{margin-left:auto;margin-right:auto}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.vs>div{border-radius:6px 26px 26px 26px;padding:32px;position:relative}
+.vs .them{background:var(--panel);border:1px solid var(--line)}
+.vs .us{background:#141A12;border:1px solid #3A4A26}
+.vs .us:before{content:"";position:absolute;left:-1px;top:-1px;width:54px;height:6px;background:var(--lime);border-radius:3px}
+.vs h3{margin:0 0 18px;font:700 24px 'Space Grotesk',Inter,sans-serif;color:#fff}
+.vs ol{margin:0;padding-left:22px}.vs li{margin:8px 0}
+.vs .them li{color:var(--muted)}
+.vs .big{font:700 22px/1.35 'Space Grotesk',Inter,sans-serif;color:#fff;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px 22px 22px 22px;padding:28px;position:relative}
+.card h3{margin:0 0 10px;color:#fff;font-size:20px}
+.card p{margin:0;color:var(--body);font-size:16px}
+.num{width:36px;height:36px;border-radius:11px;background:var(--lime);color:var(--ink);font:700 18px 'Space Grotesk';display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.uses{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.use{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.use .tag{font-size:13px;font-weight:700;color:var(--lime);letter-spacing:.04em;text-transform:uppercase}
+.use .q{margin:12px 0 10px;color:#fff;font-weight:600;line-height:1.45}
+.use .a{font-size:15px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat h3{color:#fff;font-size:19px;margin:0 0 8px}
+.feat p{margin:0;font-size:16px;color:var(--muted)}
+.feat .ic{width:44px;height:44px;border-radius:12px;background:#181D27;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.modes{display:flex;gap:16px;margin-top:10px;font-weight:600;font-size:15px}
+.modes span{border-bottom:2px solid #4E6530;color:var(--body)}
+.modes span.on{background:var(--lime);color:var(--ink);border:0;border-radius:6px;padding:0 8px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:6px 24px 24px 24px;padding:30px;display:flex;flex-direction:column;position:relative}
+.plan.best{background:#141A12;border-color:#3A4A26}
+.plan.best:before{content:"";position:absolute;left:-1px;top:-1px;width:54px;height:6px;background:var(--lime);border-radius:3px}
+.plan .badge{position:absolute;top:-13px;right:24px;background:var(--lime);color:var(--ink);font-size:13px;font-weight:800;padding:4px 12px;border-radius:99px}
+.plan h3{margin:0;color:#fff;font:700 22px 'Space Grotesk',Inter,sans-serif}
+.plan .price{margin:16px 0 4px;color:#fff;font:700 44px/1 'Space Grotesk',Inter,sans-serif}
+.plan .price small{font-size:17px;color:var(--muted);font-weight:500}
+.plan .per{color:var(--muted);font-size:15px;min-height:24px}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}
+.plan li{padding:7px 0 7px 28px;position:relative;font-size:16px}
+.plan li:before{content:"";position:absolute;left:0;top:13px;width:16px;height:9px;border-left:3px solid var(--lime);border-bottom:3px solid var(--lime);transform:rotate(-45deg)}
+.plan .btn{justify-content:center}
+.launch{margin:28px auto 0;max-width:760px;text-align:center;background:rgba(198,243,107,.08);border:1px dashed rgba(198,243,107,.4);border-radius:16px;padding:16px 20px;color:#fff;font-weight:600}
+.mor{color:var(--muted);font-size:14px;text-align:center;margin-top:18px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.faq{max-width:800px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{cursor:pointer;list-style:none;color:#fff;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--lime);font-size:24px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin:12px 0 0;color:var(--body)}
+.final{text-align:center;background:radial-gradient(circle at 50% 0,#1B2440,var(--bg) 70%);border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+footer a{color:var(--muted)}footer a:hover{color:#fff}
+@media (max-width:900px){
+ nav .links{display:none}
+ nav .lang{margin-left:auto}
+ .vs,.steps,.feats{grid-template-columns:1fr}
+ .uses{grid-template-columns:1fr 1fr}
+ section{padding:64px 0}.hero{padding-top:56px}
+}
+@media (max-width:560px){.uses{grid-template-columns:1fr}nav .btn.small{display:none}}
+@media (prefers-reduced-motion:reduce){.wave i{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Головне меню">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Ponimo — на головну">
+   <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#C6F36B"/><g transform="translate(50 50) scale(.86) translate(-59.8 -54.9)"><path d="M33 30 V80" stroke="#0B0F1A" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M33 47 a17 17 0 1 1 0 .1" fill="none" stroke="#0B0F1A" stroke-width="11"/><circle cx="74" cy="70" r="8" fill="#0B0F1A"/></g></svg>
+   <span>ponimo<b>.</b></span>
+  </a>
+  <div class="links">
+   <a href="#how">Як працює</a>
+   <a href="#where">Де знадобиться</a>
+   <a href="#pricing">Ціни</a>
+   <a href="#faq">Питання</a>
+  </div>
+  <div class="lang" role="group" aria-label="Язык / Мова"><a href="/" lang="ru" data-lang="ru">RU</a><a class="on" href="/uk/" lang="uk" data-lang="uk">UA</a></div>
+  <a class="btn small" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Ponimo-Setup.exe">Завантажити</a>
+ </div>
+</nav>
+
+<main id="top">
+ <header class="hero">
+  <div class="wrap">
+   <span class="eyebrow"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Слухає дзвінки, відео й подкасти</span>
+   <h1>Чує питання&nbsp;—<br><span class="mk">одразу відповідає</span></h1>
+   <p class="lead">Ponimo слухає звук комп’ютера, сам знаходить питання в розмові й за секунду показує відповідь. Не треба нічого друкувати — навіть руки піднімати.</p>
+   <div class="cta">
+    <a class="btn" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Ponimo-Setup.exe">
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+     Завантажити для Windows
+    </a>
+    <a class="btn ghost" href="#how">Як це працює</a>
+   </div>
+   <p class="note">1 година безкоштовно щомісяця · Windows 10 і 11</p>
+   <div class="shot"><img src="../app.webp" width="1636" height="855" alt="Вікно Ponimo: ліворуч відповідь на питання, праворуч розшифровка розмови, питання виділене лаймовим маркером"></div>
+  </div>
+ </header>
+
+ <section>
+  <div class="wrap">
+   <h2 class="center">ChatGPT — ти питаєш.<br><span class="ul">Ponimo — чує сам.</span></h2>
+   <p class="sub center">Почув незрозуміле на дзвінку чи у відео? Зазвичай це п’ять кроків і втрачена нитка розмови. З Ponimo — нуль.</p>
+   <div class="vs">
+    <div class="them">
+     <h3>Звичайний чат зі ШІ</h3>
+     <ol>
+      <li>Відкрити вкладку</li>
+      <li>Згадати, що саме сказали</li>
+      <li>Надрукувати питання</li>
+      <li>Чекати на відповідь</li>
+      <li>Повернутися — а розмова вже пішла далі</li>
+     </ol>
+    </div>
+    <div class="us">
+     <h3>Ponimo</h3>
+     <p class="big">Питання прозвучало — відповідь уже на екрані.</p>
+     <p style="margin:16px 0 0">Ponimo сам розуміє, де в розмові питання, підкреслює його й відповідає. Ти далі слухаєш і не втрачаєш жодного слова.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="how">
+  <div class="wrap">
+   <h2>Як це працює</h2>
+   <p class="sub">Три кроки, і перші два робить сам Ponimo.</p>
+   <div class="steps">
+    <div class="card"><div class="num">1</div><h3>Увімкни будь-який звук</h3><p>Zoom, Meet, Teams, YouTube, подкаст, вебінар. Ponimo слухає звук комп’ютера й показує всю розмову текстом.</p></div>
+    <div class="card"><div class="num">2</div><h3>Питання — <span class="ul">підкреслене</span></h3><p>ШІ за змістом знаходить питання — навіть без питальної інтонації — і підкреслює їх у розшифровці.</p></div>
+    <div class="card"><div class="num">3</div><h3>Відповідь — <span class="mk">одразу</span></h3><p>Відповідь з’являється ліворуч за секунду. Маєш своє питання? Напиши або натисни мікрофон і запитай голосом.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="where">
+  <div class="wrap">
+   <h2>Де знадобиться</h2>
+   <p class="sub">Скрізь, де ти слухаєш і хочеш розуміти все — будь-якою мовою.</p>
+   <div class="uses">
+    <div class="use"><div class="tag">Дзвінок польською</div><div class="q">«Jaki jest termin płatności?»</div><div class="a">Термін оплати — коли треба сплатити рахунок.</div></div>
+    <div class="use"><div class="tag">Робоча зустріч</div><div class="q">«А який у нас ROI по кампанії?»</div><div class="a">Окупність: скільки заробили на кожен вкладений долар.</div></div>
+    <div class="use"><div class="tag">YouTube англійською</div><div class="q">«…it's a total no-brainer»</div><div class="a">Очевидне рішення, тут і думати нічого.</div></div>
+    <div class="use"><div class="tag">Подкаст</div><div class="q">«А чому взагалі долар росте?»</div><div class="a">Попит на долар вищий за пропозицію: ставки, імпорт, заощадження.</div></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Усе, щоб розуміти з першого разу</h2>
+   <p class="sub">Вікно поверх усіх вікон, яке не заважає дивитися й слухати.</p>
+   <div class="feats">
+    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>Відповідь так, як зручно</h3><p>Один клік — і відповідь перебудується.</p><div class="modes"><span class="on">коротко</span><span>детально</span><span>тези</span><span>приклад</span></div></div>
+    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Будь-яка мова</h3><p>Слухає українську, англійську, польську, німецьку, російську та інші. Відповідає твоєю мовою.</p></div>
+    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Своє питання голосом</h3><p>Натисни лаймовий мікрофон і просто запитай. Без клавіатури.</p></div>
+    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/></svg></div><h3>Терміни й конспект</h3><p>Складні слова пояснюються самі. Наприкінці — конспект усієї розмови в один клік.</p></div>
+    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></div><h3>Компактний режим</h3><p>Маленьке вікно лише з відповіддю. Фон можна зробити прозорим.</p></div>
+    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Нічого не записує</h3><p>Звук і розшифровка не зберігаються. Зберегти розмову можна лише самому, кнопкою.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="pricing">
+  <div class="wrap">
+   <h2 class="center">Ціни</h2>
+   <p class="sub center">Почніть безкоштовно. Удвічі дешевше за схожих ШІ-помічників — і відповідає просто під час розмови.</p>
+   <div class="plans">
+    <div class="plan">
+     <h3>Free</h3>
+     <div class="price">$0</div>
+     <div class="per">назавжди</div>
+     <ul><li><b>1 година</b> на місяць</li><li>Усі функції Ponimo</li><li>Будь-яка мова</li><li>Без картки та оплати</li></ul>
+     <a class="btn ghost" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Ponimo-Setup.exe">Завантажити безкоштовно</a>
+    </div>
+    <div class="plan">
+     <h3>Lite</h3>
+     <div class="price">$4.99<small> / міс</small></div>
+     <div class="per">для навчання й нечастих дзвінків</div>
+     <ul><li><b>8 годин</b> на місяць</li><li>Усі функції Ponimo</li><li>Терміни й конспект розмови</li><li>Своє питання голосом</li></ul>
+     <a class="btn ghost" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Ponimo-Setup.exe">Спробувати</a>
+    </div>
+    <div class="plan best">
+     <span class="badge">Найвигідніше</span>
+     <h3>Pro</h3>
+     <div class="price">$9.99<small> / міс</small></div>
+     <div class="per">або <b style="color:#fff">$79 на рік</b> — ≈ $6.6 на місяць</div>
+     <ul><li><b>25 годин</b> на місяць</li><li>Усі функції Ponimo</li><li>Вистачить на дзвінки щодня</li><li>Пріоритетна підтримка</li></ul>
+     <a class="btn" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Ponimo-Setup.exe">Почати з Pro</a>
+    </div>
+   </div>
+   <div class="launch">🚀 Запуск: першим 100 користувачам — <span class="mk">−50% на перший місяць</span> будь-якого тарифу</div>
+   <p class="mor">Оплата карткою або PayPal через Paddle.com — безпечно. Скасування будь-коли. <a href="../refund.html">Повернення 14 днів</a>.</p>
+  </div>
+ </section>
+
+ <section id="faq">
+  <div class="wrap">
+   <h2 class="center">Питання</h2>
+   <div class="faq">
+    <details><summary>Скільки коштує?</summary><p>Безкоштовно — 1 година на місяць, цього вистачить, щоб спробувати на кількох дзвінках. Далі — Lite за $4.99 (8 годин) або Pro за $9.99 (25 годин) на місяць, Pro на рік — $79. Скасувати можна будь-коли, а в перші 14 днів — повернути гроші.</p></details>
+    <details><summary>Що вважається «годиною»?</summary><p>Час, поки Ponimo слухає розмову. Пауза й тиша не витрачають ліміт — програма не надсилає тишу на розпізнавання.</p></details>
+    <details><summary>Працює на Mac чи телефоні?</summary><p>Поки що лише Windows 10 і 11. Версію для Mac плануємо.</p></details>
+    <details><summary>Windows пише «Windows захистила ваш комп’ютер»</summary><p>Програма нова й ще без цифрового підпису. Натисніть «Докладніше» → «Однаково запустити». Ponimo встановлюється без прав адміністратора й оновлюється сам.</p></details>
+    <details><summary>Чи треба щось налаштовувати?</summary><p>Ні. Встановіть і увімкніть будь-який звук — Ponimo почне слухати сам.</p></details>
+    <details><summary>Підписка працює на кількох комп’ютерах?</summary><p>Так, на двох. Підписка прив’язана до вашої пошти: на другому комп’ютері натисніть «⚡ Pro» → «Войти по почте» і введіть код із листа.</p></details>
+    <details><summary>Чи можна використовувати на іспиті або співбесіді?</summary><p>Ponimo створений, щоб розуміти те, що ви чуєте, а не підказувати відповіді. Не використовуйте його там, де допомога заборонена правилами.</p></details>
+    <details><summary>Що з моїми даними?</summary><p>Звук перетворюється на текст на льоту й не зберігається. Детально — у <a href="../privacy.html">політиці конфіденційності</a>.</p></details>
+   </div>
+  </div>
+ </section>
+
+ <section class="final">
+  <div class="wrap">
+   <h2>Розумій усе, що чуєш.<br><span class="mk">Без пауз.</span></h2>
+   <p class="sub center">Встановлення за хвилину. 1 година безкоштовно щомісяця.</p>
+   <a class="btn" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Ponimo-Setup.exe">Завантажити Ponimo для Windows</a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span class="logo" style="font-size:18px">ponimo<b>.</b></span>
+  <span>© 2026 Ponimo</span>
+  <a href="../privacy.html">Конфіденційність</a>
+  <a href="../terms.html">Умови використання</a>
+  <a href="../refund.html">Повернення</a>
+  <a href="#pricing">Ціни</a>
+ </div>
+</footer>
+
+<script>
+// RU/UA: запоминаем выбор; украиноязычных при первом заходе ведём на /uk/
+(function(){
+ var cur=document.documentElement.lang==="uk"?"uk":"ru",saved=null;
+ try{saved=localStorage.getItem("ponimo_lang")}catch(e){}
+ document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("ponimo_lang",a.dataset.lang)}catch(e){}})});
+ var want=saved||((navigator.languages||[navigator.language||""]).some(function(l){return /^uk/i.test(l)})?"uk":null);
+ if(want&&want!==cur)location.replace((want==="uk"?"/uk/":"/")+location.search+location.hash);
+})();
+</script>
+</body>
+</html>
