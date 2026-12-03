@@ -80,6 +80,22 @@ h2{font:700 clamp(30px,4vw,46px)/1.12 'Space Grotesk',Inter,sans-serif;color:#ff
 .modes{display:flex;gap:16px;margin-top:10px;font-weight:600;font-size:15px}
 .modes span{border-bottom:2px solid #4E6530;color:var(--body)}
 .modes span.on{background:var(--lime);color:var(--ink);border:0;border-radius:6px;padding:0 8px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:6px 24px 24px 24px;padding:30px;display:flex;flex-direction:column;position:relative}
+.plan.best{background:#141A12;border-color:#3A4A26}
+.plan.best:before{content:"";position:absolute;left:-1px;top:-1px;width:54px;height:6px;background:var(--lime);border-radius:3px}
+.plan .badge{position:absolute;top:-13px;right:24px;background:var(--lime);color:var(--ink);font-size:13px;font-weight:800;padding:4px 12px;border-radius:99px}
+.plan h3{margin:0;color:#fff;font:700 22px 'Space Grotesk',Inter,sans-serif}
+.plan .price{margin:16px 0 4px;color:#fff;font:700 44px/1 'Space Grotesk',Inter,sans-serif}
+.plan .price small{font-size:17px;color:var(--muted);font-weight:500}
+.plan .per{color:var(--muted);font-size:15px;min-height:24px}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;flex:1}
+.plan li{padding:7px 0 7px 28px;position:relative;font-size:16px}
+.plan li:before{content:"";position:absolute;left:0;top:13px;width:16px;height:9px;border-left:3px solid var(--lime);border-bottom:3px solid var(--lime);transform:rotate(-45deg)}
+.plan .btn{justify-content:center}
+.launch{margin:28px auto 0;max-width:760px;text-align:center;background:rgba(198,243,107,.08);border:1px dashed rgba(198,243,107,.4);border-radius:16px;padding:16px 20px;color:#fff;font-weight:600}
+.mor{color:var(--muted);font-size:14px;text-align:center;margin-top:18px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
 .faq{max-width:800px;margin:0 auto}
 details{border-bottom:1px solid var(--line);padding:20px 0}
 summary{cursor:pointer;list-style:none;color:#fff;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:20px}
@@ -112,6 +128,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   <div class="links">
    <a href="#how">Как работает</a>
    <a href="#where">Где пригодится</a>
+   <a href="#pricing">Цены</a>
    <a href="#faq">Вопросы</a>
   </div>
   <a class="btn small" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Lectra-Setup.exe">Скачать</a>
@@ -131,7 +148,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
     </a>
     <a class="btn ghost" href="#how">Как это работает</a>
    </div>
-   <p class="note">Бесплатно в бета-версии · Windows 10 и 11</p>
+   <p class="note">1 час бесплатно каждый месяц · Windows 10 и 11</p>
    <div class="shot"><img src="app.webp" width="1636" height="855" alt="Окно Ponimo: слева ответ на вопрос, справа расшифровка разговора, вопрос выделен лаймовым маркером"></div>
   </div>
  </header>
@@ -200,11 +217,45 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   </div>
  </section>
 
+ <section id="pricing">
+  <div class="wrap">
+   <h2 class="center">Цены</h2>
+   <p class="sub center">Начните бесплатно. В 2 раза дешевле похожих ИИ-помощников — и отвечает прямо во время разговора.</p>
+   <div class="plans">
+    <div class="plan">
+     <h3>Free</h3>
+     <div class="price">$0</div>
+     <div class="per">навсегда</div>
+     <ul><li><b>1 час</b> в месяц</li><li>Все функции Ponimo</li><li>Любой язык</li><li>Без карты и регистрации оплаты</li></ul>
+     <a class="btn ghost" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Lectra-Setup.exe">Скачать бесплатно</a>
+    </div>
+    <div class="plan">
+     <h3>Lite</h3>
+     <div class="price">$4.99<small> / мес</small></div>
+     <div class="per">для учёбы и редких созвонов</div>
+     <ul><li><b>8 часов</b> в месяц</li><li>Все функции Ponimo</li><li>Термины и конспект разговора</li><li>Свой вопрос голосом</li></ul>
+     <a class="btn ghost" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Lectra-Setup.exe">Попробовать</a>
+    </div>
+    <div class="plan best">
+     <span class="badge">Выгоднее всего</span>
+     <h3>Pro</h3>
+     <div class="price">$9.99<small> / мес</small></div>
+     <div class="per">или <b style="color:#fff">$79 в год</b> — ≈ $6.6 в месяц</div>
+     <ul><li><b>25 часов</b> в месяц</li><li>Все функции Ponimo</li><li>Хватит на созвоны каждый день</li><li>Приоритетная поддержка</li></ul>
+     <a class="btn" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Lectra-Setup.exe">Начать с Pro</a>
+    </div>
+   </div>
+   <div class="launch">🚀 Запуск: первым 100 пользователям — <span class="mk">−50% на первый месяц</span> любого тарифа</div>
+   <p class="mor">Оплата картой или PayPal через Paddle.com — безопасно. Отмена в любой момент. <a href="refund.html">Возврат 14 дней</a>.</p>
+  </div>
+ </section>
+
  <section id="faq">
   <div class="wrap">
    <h2 class="center">Вопросы</h2>
    <div class="faq">
-    <details><summary>Это бесплатно?</summary><p>Да, пока Ponimo в бета-версии — бесплатно. Позже появится платный тариф для тех, кто пользуется много, а базовые возможности останутся бесплатными.</p></details>
+    <details><summary>Сколько стоит?</summary><p>Бесплатно — 1 час в месяц, этого хватит, чтобы попробовать на нескольких созвонах. Дальше — Lite за $4.99 (8 часов) или Pro за $9.99 (25 часов) в месяц, Pro на год — $79. Отменить можно в любой момент, а в первые 14 дней — вернуть деньги.</p></details>
+    <details><summary>Что считается «часом»?</summary><p>Время, пока Ponimo слушает разговор. Паузы и тишина почти не тратят лимит — программа не отправляет на распознавание тишину.</p></details>
     <details><summary>Работает на Mac или телефоне?</summary><p>Пока только Windows 10 и 11. Версию для Mac планируем.</p></details>
     <details><summary>Windows пишет «Windows защитила ваш компьютер»</summary><p>Программа новая и ещё без цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае». Ponimo устанавливается без прав администратора и обновляется сам.</p></details>
     <details><summary>Нужно ли что-то настраивать?</summary><p>Нет. Установите, вставьте код доступа и включите любой звук — Ponimo начнёт слушать сам.</p></details>
@@ -217,7 +268,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
  <section class="final">
   <div class="wrap">
    <h2>Понимай всё, что слышишь.<br><span class="mk">Без пауз.</span></h2>
-   <p class="sub center">Установка за минуту. Бесплатно в бета-версии.</p>
+   <p class="sub center">Установка за минуту. 1 час бесплатно каждый месяц.</p>
    <a class="btn" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Lectra-Setup.exe">Скачать Ponimo для Windows</a>
   </div>
  </section>
@@ -229,6 +280,8 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   <span>© 2026 Ponimo</span>
   <a href="privacy.html">Конфиденциальность</a>
   <a href="terms.html">Условия использования</a>
+  <a href="refund.html">Возврат</a>
+  <a href="#pricing">Цены</a>
  </div>
 </footer>
 
