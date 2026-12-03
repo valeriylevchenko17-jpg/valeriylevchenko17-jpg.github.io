@@ -34,7 +34,7 @@ button:hover{filter:brightness(1.05)}
 <main>
 <a class="back" href="index.html">← ponimo<b>.</b></a>
 <h1>Выберите тариф</h1>
-<p class="sub">Тариф включится в программе сам в течение минуты после оплаты. Отмена в любой момент, возврат — 14 дней.</p>
+<p class="sub">Тариф включится в программе сам в течение минуты после оплаты. Подписка привязывается к почте и работает на 2 компьютерах. Отмена в любой момент, возврат — 14 дней.</p>
 <div class="plans">
  <div class="plan"><h3>Lite</h3><div class="price">$4.99<small> / мес</small></div><div class="per">8 часов в месяц</div><button class="ghost" data-plan="lite">Купить Lite</button></div>
  <div class="plan best"><h3>Pro</h3><div class="price">$9.99<small> / мес</small></div><div class="per">25 часов в месяц</div><button data-plan="pro_m">Купить Pro</button></div>
@@ -50,6 +50,8 @@ button:hover{filter:brightness(1.05)}
   var cfg = window.PONIMO_PADDLE || null;
   var q = new URLSearchParams(location.search);
   var device = (q.get("device") || "").toLowerCase();
+  var email = (q.get("email") || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = "";
   var msg = document.getElementById("msg");
   function show(t) { msg.style.display = "block"; msg.innerHTML = t; }
 
@@ -76,9 +78,10 @@ button:hover{filter:brightness(1.05)}
     if (!price) return;
     var opts = {
       items: [{ priceId: price, quantity: 1 }],
-      customData: { device: device },
+      customData: email ? { device: device, account: email } : { device: device },
       settings: { displayMode: "overlay", theme: "dark", locale: "ru" }
     };
+    if (email) opts.customer = { email: email };
     if (cfg.discount) opts.discountCode = cfg.discount;
     Paddle.Checkout.open(opts);
   }
