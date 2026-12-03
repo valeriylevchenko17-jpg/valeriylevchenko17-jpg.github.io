@@ -11,6 +11,9 @@
 <meta property="og:image" content="https://ponimo.app/og.png">
 <meta property="og:url" content="https://ponimo.app/">
 <link rel="canonical" href="https://ponimo.app/">
+<link rel="alternate" hreflang="ru" href="https://ponimo.app/">
+<link rel="alternate" hreflang="uk" href="https://ponimo.app/uk/">
+<link rel="alternate" hreflang="x-default" href="https://ponimo.app/">
 <meta name="theme-color" content="#0B0F1A">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -33,6 +36,10 @@ nav .wrap{display:flex;align-items:center;gap:28px;height:68px}
 nav .links{display:flex;gap:24px;margin-left:auto}
 nav .links a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
 nav .links a:hover{color:#fff}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:13px;font-weight:700;flex-shrink:0}
+.lang a{padding:7px 10px;color:var(--muted);text-decoration:none;letter-spacing:.04em}
+.lang a:hover{color:#fff}
+.lang a.on{background:var(--lime);color:var(--ink)}
 .btn{display:inline-flex;align-items:center;gap:10px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none;padding:14px 22px;border-radius:14px;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(198,243,107,.25);color:var(--ink)}
 .btn.small{padding:9px 16px;border-radius:11px;font-size:15px}
@@ -109,6 +116,7 @@ footer .wrap{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
 footer a{color:var(--muted)}footer a:hover{color:#fff}
 @media (max-width:900px){
  nav .links{display:none}
+ nav .lang{margin-left:auto}
  .vs,.steps,.feats{grid-template-columns:1fr}
  .uses{grid-template-columns:1fr 1fr}
  section{padding:64px 0}.hero{padding-top:56px}
@@ -131,6 +139,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
    <a href="#pricing">Цены</a>
    <a href="#faq">Вопросы</a>
   </div>
+  <div class="lang" role="group" aria-label="Язык / Мова"><a class="on" href="/" lang="ru" data-lang="ru">RU</a><a href="/uk/" lang="uk" data-lang="uk">UA</a></div>
   <a class="btn small" href="https://github.com/valeriylevchenko17-jpg/lectra-releases/releases/latest/download/Ponimo-Setup.exe">Скачать</a>
  </div>
 </nav>
@@ -258,7 +267,8 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
     <details><summary>Что считается «часом»?</summary><p>Время, пока Ponimo слушает разговор. Паузы и тишина почти не тратят лимит — программа не отправляет на распознавание тишину.</p></details>
     <details><summary>Работает на Mac или телефоне?</summary><p>Пока только Windows 10 и 11. Версию для Mac планируем.</p></details>
     <details><summary>Windows пишет «Windows защитила ваш компьютер»</summary><p>Программа новая и ещё без цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае». Ponimo устанавливается без прав администратора и обновляется сам.</p></details>
-    <details><summary>Нужно ли что-то настраивать?</summary><p>Нет. Установите, вставьте код доступа и включите любой звук — Ponimo начнёт слушать сам.</p></details>
+    <details><summary>Нужно ли что-то настраивать?</summary><p>Нет. Установите и включите любой звук — Ponimo начнёт слушать сам.</p></details>
+    <details><summary>Подписка работает на нескольких компьютерах?</summary><p>Да, на двух. Подписка привязана к вашей почте: на втором компьютере нажмите «⚡ Pro» → «Войти по почте» и введите код из письма.</p></details>
     <details><summary>Можно ли использовать на экзамене или собеседовании?</summary><p>Ponimo создан, чтобы понимать то, что вы слышите, а не подсказывать ответы. Не используйте его там, где помощь запрещена правилами.</p></details>
     <details><summary>Что с моими данными?</summary><p>Звук превращается в текст на лету и не хранится. Подробно — в <a href="privacy.html">политике конфиденциальности</a>.</p></details>
    </div>
@@ -285,5 +295,15 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
  </div>
 </footer>
 
+<script>
+// RU/UA: запоминаем выбор; украиноязычных при первом заходе ведём на /uk/
+(function(){
+ var cur=document.documentElement.lang==="uk"?"uk":"ru",saved=null;
+ try{saved=localStorage.getItem("ponimo_lang")}catch(e){}
+ document.querySelectorAll(".lang a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("ponimo_lang",a.dataset.lang)}catch(e){}})});
+ var want=saved||((navigator.languages||[navigator.language||""]).some(function(l){return /^uk/i.test(l)})?"uk":null);
+ if(want&&want!==cur)location.replace((want==="uk"?"/uk/":"/")+location.search+location.hash);
+})();
+</script>
 </body>
 </html>
