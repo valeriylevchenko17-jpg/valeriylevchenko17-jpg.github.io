@@ -148,8 +148,22 @@ nav .btn.small:hover{box-shadow:0 8px 24px rgba(255,255,255,.15)}
 .demo-top span:last-child{margin-left:auto;color:#6F788C;font-weight:500}
 .demo .past{margin:0 0 10px;font-size:15px;line-height:1.7;color:#6F788C}
 .demo .now{margin:0 0 22px;font-size:17px;line-height:1.7;color:#E6E9EF}
-.demo .hl{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-size:0% 100%;animation:sweep 7s ease-in-out infinite;border-radius:6px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation-name:sweep,ink}
-.ans{background:var(--lime);color:var(--ink);border-radius:18px;padding:18px 20px;animation:rise 7s ease-out infinite}
+.demo .hl{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-size:100% 100%;color:var(--ink);border-radius:6px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background-size .7s cubic-bezier(.2,.8,.2,1),color .3s .25s}
+.demo.live .hl{background-size:0% 100%;color:#E6E9EF}
+.demo.live.hl-on .hl{background-size:100% 100%;color:var(--ink)}
+.demo .now{min-height:58px}
+.demo.live .ans{opacity:0;transform:translateY(12px) scale(.98);transition:opacity .45s,transform .45s cubic-bezier(.2,.8,.2,1)}
+.demo.live.ans-on .ans{opacity:1;transform:none}
+.demo .past,.demo .now,.demo .chip,.demo .demo-src{transition:opacity .45s}
+.demo.out .past,.demo.out .now,.demo.live.out .ans,.demo.out .chip{opacity:0}
+.demo .ans p{min-height:78px}
+.caret{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-2px;background:var(--lime);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+html.fx .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+html.fx .rv.in{opacity:1;transform:none}
+.glow{position:fixed;left:0;top:0;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(198,243,107,.075),rgba(198,243,107,0));will-change:transform}
+main,footer{position:relative;z-index:1}
+.ans{background:var(--lime);color:var(--ink);border-radius:18px;padding:18px 20px}
 .ans .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
 .ans p{margin:8px 0 0;font-size:18px;line-height:1.45;font-weight:700}
 .chip{position:absolute;left:-26px;bottom:-24px;background:#161A23;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:13px;color:#E6E9EF;box-shadow:0 20px 50px rgba(0,0,0,.5)}
@@ -173,7 +187,7 @@ nav .btn.small:hover{box-shadow:0 8px 24px rgba(255,255,255,.15)}
 .trust span{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:10px 16px;font-size:14px;color:#E6E9EF;background:rgba(255,255,255,.02)}
 .trust span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
 @media (max-width:900px){.hgrid{grid-template-columns:1fr;gap:40px}.chip{left:12px}.bento{grid-template-columns:1fr}.bx.w4,.bx.w3,.bx.w2{grid-column:auto}nav .wrap{padding-left:16px}}
-@media (prefers-reduced-motion:reduce){.demo .hl{animation:none;background-size:100% 100%;color:var(--ink)}.ans{animation:none}}
+
 </style>
 </head>
 <body>
@@ -212,11 +226,11 @@ nav .btn.small:hover{box-shadow:0 8px 24px rgba(255,255,255,.15)}
    <p class="note">1 час бесплатно каждый месяц · Windows 10 и 11</p>
    </div>
    <div class="demo" aria-label="Ответ">
-    <div class="demo-top"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Слушаю · Zoom</span><span>00:14:32</span></div>
-    <p class="past">…и тогда маркетолог говорит, что главное в кампании — охват.</p>
+    <div class="demo-top"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="demo-src">Слушаю · Zoom</span><span class="demo-clock">00:14:32</span></div>
+    <p class="past">…бюджет на рекламу мы уже почти весь потратили.</p>
     <p class="now">Коллеги, а <span class="hl">какой у нас вообще ROI по этой кампании?</span></p>
     <div class="ans"><div class="meta"><span>Ответ</span><span>0,9 с</span></div><p>ROI — окупаемость: сколько заработали на каждый вложенный доллар. ROI 150% — вернули $1,5 на $1.</p></div>
-    <div class="chip"><b>12</b> вопросов за созвон</div>
+    <div class="chip">Рабочий созвон</div>
    </div>
    </div>
    <div class="shot"><img src="app.webp" width="1636" height="855" alt="Окно Ponimo: слева ответ на вопрос, справа расшифровка разговора, вопрос выделен лаймовым маркером"></div>
@@ -372,5 +386,7 @@ nav .btn.small:hover{box-shadow:0 8px 24px rgba(255,255,255,.15)}
  if(path[want]&&want!==cur)location.replace(path[want]+location.search+location.hash);
 })();
 </script>
+<script>window.PONIMO_DEMO=[{"src": "Слушаю · Zoom", "time": "00:14:32", "chip": "Рабочий созвон", "past": "…бюджет на рекламу мы уже почти весь потратили.", "pre": "Коллеги, а ", "q": "какой у нас вообще ROI по этой кампании?", "a": "ROI — окупаемость: сколько заработали на каждый вложенный доллар. ROI 150% — вернули $1,5 на $1."}, {"src": "Слушаю · Teams", "time": "00:03:07", "chip": "Польский → ответ по-русски", "past": "…faktura przyszła do nas wczoraj wieczorem.", "pre": "Dobrze, a ", "q": "jaki jest termin płatności?", "a": "Спрашивают срок оплаты — до какой даты нужно оплатить счёт. Обычно это 14 или 30 дней."}, {"src": "Слушаю · Google Meet", "time": "00:41:15", "chip": "Онлайн-лекция", "past": "…поэтому этим клеткам нужно очень много энергии.", "pre": "Кто помнит, ", "q": "что такое митохондрия?", "a": "Митохондрия — «энергостанция» клетки: превращает питательные вещества в энергию (АТФ)."}];</script>
+<script src="/fx.js" defer></script>
 </body>
 </html>
