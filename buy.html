@@ -41,55 +41,52 @@ button:hover{filter:brightness(1.05)}
  <div class="plan"><h3>Pro на год</h3><div class="price">$79<small> / год</small></div><div class="per">25 часов в месяц · ≈ $6.6 в месяц</div><button class="ghost" data-plan="pro_y">Купить на год</button></div>
 </div>
 <div class="msg" id="msg"></div>
-<p class="note">Оплату принимает Paddle.com — продавец по нашим заказам. <a href="terms.html" style="color:#C6F36B">Условия</a> · <a href="refund.html" style="color:#C6F36B">Возврат</a> · <a href="privacy.html" style="color:#C6F36B">Конфиденциальность</a></p>
+<p class="note">Оплату принимает Creem (creem.io) — продавец по нашим заказам: карта, Apple Pay, Google Pay, PayPal. <a href="terms.html" style="color:#C6F36B">Условия</a> · <a href="refund.html" style="color:#C6F36B">Возврат</a> · <a href="privacy.html" style="color:#C6F36B">Конфиденциальность</a></p>
 </main>
-<script src="paddle-config.js"></script>
-<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script src="pay-config.js"></script>
 <script>
 (function () {
-  var cfg = window.PONIMO_PADDLE || null;
+  var cfg = window.PONIMO_PAY || null;
   var q = new URLSearchParams(location.search);
   var device = (q.get("device") || "").toLowerCase();
   var email = (q.get("email") || "").trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = "";
   var msg = document.getElementById("msg");
   function show(t) { msg.style.display = "block"; msg.innerHTML = t; }
+  var buttons = document.querySelectorAll("button[data-plan]");
 
   if (!/^[a-f0-9]{32,64}$/.test(device)) {
     show("Откройте эту страницу из программы Ponimo: кнопка <b>«⚡ Pro»</b> вверху окна. Так оплата привяжется к вашему компьютеру.");
   }
-  if (!cfg || !cfg.token) {
+  if (!cfg || !cfg.api) {
     show("Оплата скоро откроется. Пока Ponimo можно пользоваться бесплатно — 1 час в месяц.");
-    document.querySelectorAll("button[data-plan]").forEach(function (b) { b.disabled = true; b.style.opacity = .5; });
+    buttons.forEach(function (b) { b.disabled = true; b.style.opacity = .5; });
     return;
   }
-  if (cfg.env === "sandbox") Paddle.Environment.set("sandbox");
-  Paddle.Initialize({
-    token: cfg.token,
-    eventCallback: function (e) {
-      if (e && e.name === "checkout.completed") {
-        show("✅ Оплата прошла! Вернитесь в Ponimo — тариф включится сам в течение минуты.");
-      }
-    }
-  });
-  function open(plan) {
+  if (cfg.env !== "live") show("🧪 Тестовый режим: деньги не списываются. Карта 4242 4242 4242 4242, срок любой будущий, CVC любой.");
+  function open(plan, btn) {
     if (!/^[a-f0-9]{32,64}$/.test(device)) { show("Откройте эту страницу из программы Ponimo — кнопка <b>«⚡ Pro»</b>."); return; }
-    var price = cfg.prices[plan];
-    if (!price) return;
-    var opts = {
-      items: [{ priceId: price, quantity: 1 }],
-      customData: email ? { device: device, account: email } : { device: device },
-      settings: { displayMode: "overlay", theme: "dark", locale: "ru" }
-    };
-    if (email) opts.customer = { email: email };
-    if (cfg.discount) opts.discountCode = cfg.discount;
-    Paddle.Checkout.open(opts);
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "Открываю оплату…"; }
+    fetch(cfg.api + "/v1/checkout", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ device: device, plan: plan, email: email || undefined })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.url) { location.href = d.url; return; }
+      throw new Error((d && (d.message || d.error)) || "error");
+    }).catch(function (e) {
+      if (btn) { btn.disabled = false; btn.textContent = old; }
+      show("Не получилось открыть оплату. Попробуйте ещё раз через минуту или напишите нам: valeriylevchenko17@gmail.com");
+    });
   }
-  document.querySelectorAll("button[data-plan]").forEach(function (b) {
-    b.addEventListener("click", function () { open(b.getAttribute("data-plan")); });
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { open(b.getAttribute("data-plan"), b); });
   });
   var auto = q.get("plan");
-  if (auto && cfg.prices[auto] && device) setTimeout(function () { open(auto); }, 600);
+  if (auto && device && /^(lite|pro_m|pro_y)$/.test(auto)) {
+    var btn = document.querySelector('button[data-plan="' + auto + '"]');
+    setTimeout(function () { open(auto, btn); }, 400);
+  }
 })();
 </script>
 </body>
