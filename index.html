@@ -15,6 +15,7 @@
 <link rel="alternate" hreflang="uk" href="https://ponimo.app/uk/">
 <link rel="alternate" hreflang="en" href="https://ponimo.app/en/">
 <link rel="alternate" hreflang="x-default" href="https://ponimo.app/en/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ponimo", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "EducationalApplication", "description": "Ponimo слушает звук компьютера — созвоны, YouTube, лекции — сам находит вопросы в разговоре и отвечает за секунду.", "url": "https://ponimo.app/", "inLanguage": "ru", "image": "https://ponimo.app/og.png", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Lite", "price": "4.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "9.99", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro yearly", "price": "79", "priceCurrency": "USD"}]}</script>
 <meta name="theme-color" content="#0B0F1A">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -124,6 +125,55 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
 }
 @media (max-width:560px){.uses{grid-template-columns:1fr}nav .btn.small{display:none}}
 @media (prefers-reduced-motion:reduce){.wave i{animation:none}.btn{transition:none}}
+
+/* ---- 2.0 ---- */
+body{background:radial-gradient(1200px 640px at 78% -8%,#18210F 0%,var(--bg) 58%) no-repeat,var(--bg)}
+nav{position:sticky;top:14px;z-index:5;background:transparent;border:0;backdrop-filter:none;padding:0 16px}
+nav .wrap{max-width:1152px;height:60px;padding:0 8px 0 20px;background:rgba(15,18,26,.74);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);border-radius:999px;gap:22px}
+nav .links a{font-size:14px}
+nav .lang{border-radius:999px;border-color:rgba(255,255,255,.1);padding:3px}
+nav .lang a{border-radius:999px;padding:6px 10px}
+nav .btn.small{background:#fff;border-radius:999px;padding:10px 18px}
+nav .btn.small:hover{box-shadow:0 8px 24px rgba(255,255,255,.15)}
+.hero{text-align:left;padding:72px 0 30px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}
+.hero h1{margin:22px 0 22px;max-width:none;font-size:clamp(40px,4.7vw,64px);letter-spacing:-.035em;line-height:1.16}
+.hero h1 .mk{padding:0 .14em;line-height:1.16}
+.hero .lead{margin:0 0 32px;max-width:540px}
+.hero .cta{justify-content:flex-start}
+.hero .btn:not(.ghost){padding:17px 26px;border-radius:16px;font-weight:800;box-shadow:0 12px 40px rgba(198,243,107,.22)}
+.hero .btn.ghost{padding:17px 22px;border-radius:16px}
+.demo{position:relative;background:#10131B;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:22px;box-shadow:0 40px 120px rgba(0,0,0,.55)}
+.demo-top{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:13px;font-weight:600;color:#fff}
+.demo-top span:last-child{margin-left:auto;color:#6F788C;font-weight:500}
+.demo .past{margin:0 0 10px;font-size:15px;line-height:1.7;color:#6F788C}
+.demo .now{margin:0 0 22px;font-size:17px;line-height:1.7;color:#E6E9EF}
+.demo .hl{background-image:linear-gradient(var(--lime),var(--lime));background-repeat:no-repeat;background-size:0% 100%;animation:sweep 7s ease-in-out infinite;border-radius:6px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone;animation-name:sweep,ink}
+.ans{background:var(--lime);color:var(--ink);border-radius:18px;padding:18px 20px;animation:rise 7s ease-out infinite}
+.ans .meta{display:flex;justify-content:space-between;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.7}
+.ans p{margin:8px 0 0;font-size:18px;line-height:1.45;font-weight:700}
+.chip{position:absolute;left:-26px;bottom:-24px;background:#161A23;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:13px;color:#E6E9EF;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.chip b{color:var(--lime)}
+@keyframes sweep{0%,8%{background-size:0% 100%}30%,100%{background-size:100% 100%}}
+@keyframes ink{0%,14%{color:#E6E9EF}26%,100%{color:var(--ink)}}
+@keyframes rise{0%,32%{opacity:0;transform:translateY(14px) scale(.98)}44%,100%{opacity:1;transform:none}}
+.hero .shot{margin-top:84px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.bx{background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:170px}
+.bx h3{margin:0 0 6px;color:#fff;font-size:20px}
+.bx p{margin:0;font-size:15px;color:var(--muted)}
+.bx.w4{grid-column:span 4}.bx.w3{grid-column:span 3}.bx.w2{grid-column:span 2}
+.bx.lime{background:var(--lime);border-color:var(--lime)}
+.bx.lime h3,.bx.lime .big{color:var(--ink)}.bx.lime p{color:#2C3A14}
+.bx .big{font:700 64px/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.04em;color:#fff}
+.qs{display:flex;gap:8px;flex-wrap:wrap}
+.qs span{background:#1C2230;color:#E6E9EF;font-size:14px;padding:8px 14px;border-radius:999px}
+.qs b{color:var(--lime);margin-right:6px}
+.trust{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:36px}
+.trust span{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.09);border-radius:999px;padding:10px 16px;font-size:14px;color:#E6E9EF;background:rgba(255,255,255,.02)}
+.trust span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
+@media (max-width:900px){.hgrid{grid-template-columns:1fr;gap:40px}.chip{left:12px}.bento{grid-template-columns:1fr}.bx.w4,.bx.w3,.bx.w2{grid-column:auto}nav .wrap{padding-left:16px}}
+@media (prefers-reduced-motion:reduce){.demo .hl{animation:none;background-size:100% 100%;color:var(--ink)}.ans{animation:none}}
 </style>
 </head>
 <body>
@@ -148,6 +198,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
 <main id="top">
  <header class="hero">
   <div class="wrap">
+   <div class="hgrid"><div>
    <span class="eyebrow"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Слушает созвоны, видео и подкасты</span>
    <h1>Слышит вопрос&nbsp;—<br><span class="mk">сразу отвечает</span></h1>
    <p class="lead">Ponimo слушает звук компьютера, сам находит вопросы в разговоре и за секунду показывает ответ. Не нужно ничего печатать — даже руки поднимать.</p>
@@ -159,6 +210,15 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
     <a class="btn ghost" href="#how">Как это работает</a>
    </div>
    <p class="note">1 час бесплатно каждый месяц · Windows 10 и 11</p>
+   </div>
+   <div class="demo" aria-label="Ответ">
+    <div class="demo-top"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Слушаю · Zoom</span><span>00:14:32</span></div>
+    <p class="past">…и тогда маркетолог говорит, что главное в кампании — охват.</p>
+    <p class="now">Коллеги, а <span class="hl">какой у нас вообще ROI по этой кампании?</span></p>
+    <div class="ans"><div class="meta"><span>Ответ</span><span>0,9 с</span></div><p>ROI — окупаемость: сколько заработали на каждый вложенный доллар. ROI 150% — вернули $1,5 на $1.</p></div>
+    <div class="chip"><b>12</b> вопросов за созвон</div>
+   </div>
+   </div>
    <div class="shot"><img src="app.webp" width="1636" height="855" alt="Окно Ponimo: слева ответ на вопрос, справа расшифровка разговора, вопрос выделен лаймовым маркером"></div>
   </div>
  </header>
@@ -216,13 +276,16 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   <div class="wrap">
    <h2>Всё, чтобы понимать с первого раза</h2>
    <p class="sub">Окно поверх всех окон, которое не мешает смотреть и слушать.</p>
-   <div class="feats">
-    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>Ответ так, как удобно</h3><p>Один клик — и ответ перестроится.</p><div class="modes"><span class="on">кратко</span><span>подробно</span><span>тезисы</span><span>пример</span></div></div>
-    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Любой язык</h3><p>Слушает русский, украинский, английский, польский, немецкий и другие. Отвечает на твоём языке.</p></div>
-    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Свой вопрос голосом</h3><p>Нажми лаймовый микрофон и просто спроси. Без клавиатуры.</p></div>
-    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/></svg></div><h3>Термины и конспект</h3><p>Сложные слова объясняются сами. В конце — конспект всего разговора в один клик.</p></div>
-    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></div><h3>Компактный режим</h3><p>Маленькое окно только с ответом. Можно сделать фон прозрачным.</p></div>
-    <div class="feat"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C6F36B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Ничего не записывает</h3><p>Звук и расшифровка не сохраняются. Сохранить разговор можно только самому, кнопкой.</p></div>
+   <div class="bento">
+    <div class="bx w4"><div class="qs"><span><b>PL</b>«Jaki jest termin płatności?»</span><span><b>EN</b>«it’s a total no-brainer»</span><span><b>DE</b>«Was ist der Stichtag?»</span></div><div><h3>Любой язык</h3><p>Слушает на английском, польском, немецком и других — объясняет на твоём.</p></div></div>
+    <div class="bx w2 lime"><span class="big">~1 с</span><div><h3>От вопроса до ответа</h3><p>Пока собеседник договаривает.</p></div></div>
+    <div class="bx w2"><div class="modes"><span class="on">кратко</span><span>подробно</span><span>тезисы</span><span>пример</span></div><div><h3>Ответ так, как удобно</h3><p>Один клик — и ответ перестроится.</p></div></div>
+    <div class="bx w2"><div><h3>Свой вопрос голосом</h3><p>Нажми лаймовый микрофон и просто спроси.</p></div></div>
+    <div class="bx w2"><div><h3>Термины и конспект</h3><p>Сложные слова объясняются сами, конспект — в один клик.</p></div></div>
+    <div class="bx w3"><div><h3>Компактный режим</h3><p>Маленькое окно только с ответом, поверх Zoom.</p></div></div>
+    <div class="bx w3"><div><h3>Ничего не записывает</h3><p>Звук не хранится. Расшифровка — только если сохранишь сам.</p></div></div>
+   </div>
+   <div class="trust"><span>1 час бесплатно каждый месяц</span><span>Без карты</span><span>Возврат 14 дней</span><span>Отмена в любой момент</span></div>
    </div>
   </div>
  </section>
@@ -255,7 +318,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
      <a class="btn" href="/download.html">Начать с Pro</a>
     </div>
    </div>
-   <div class="launch">🚀 Запуск: первым 100 пользователям — <span class="mk">−50% на первый месяц</span> любого тарифа</div>
+   <div class="launch">🚀 Запуск: первым 100 покупателям — <span class="mk">−50% на первый месяц</span> Lite или Pro</div>
    <p class="mor">Оплата картой, Apple Pay или Google Pay через Creem — безопасно. Отмена в любой момент. <a href="refund.html">Возврат 14 дней</a>.</p>
   </div>
  </section>
@@ -265,6 +328,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
    <h2 class="center">Вопросы</h2>
    <div class="faq">
     <details><summary>Сколько стоит?</summary><p>Бесплатно — 1 час в месяц, этого хватит, чтобы попробовать на нескольких созвонах. Дальше — Lite за $4.99 (8 часов) или Pro за $9.99 (25 часов) в месяц, Pro на год — $79. Отменить можно в любой момент, а в первые 14 дней — вернуть деньги.</p></details>
+    <details><summary>Как отменить подписку?</summary><p>В Ponimo нажмите «👤 Аккаунт» → «Управлять подпиской» — откроется страница, где можно отменить подписку или сменить карту. Доступ сохранится до конца оплаченного периода.</p></details>
     <details><summary>Что считается «часом»?</summary><p>Время, пока Ponimo слушает разговор. Паузы и тишина почти не тратят лимит — программа не отправляет на распознавание тишину.</p></details>
     <details><summary>Работает на Mac или телефоне?</summary><p>Пока только Windows 10 и 11. Версию для Mac планируем.</p></details>
     <details><summary>Windows пишет «Windows защитила ваш компьютер»</summary><p>Программа новая и ещё без цифровой подписи. Нажмите «Подробнее» → «Выполнить в любом случае». Ponimo устанавливается без прав администратора и обновляется сам.</p></details>
