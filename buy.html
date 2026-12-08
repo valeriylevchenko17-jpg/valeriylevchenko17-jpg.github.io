@@ -54,6 +54,7 @@ window.PONIMO_T = (function () {
       mo:" / міс", yr:" / рік", lite:"8 годин на місяць", pro:"25 годин на місяць", yearT:"Pro на рік", year:"25 годин на місяць · ≈ $6.6 на місяць",
       buyLite:"Купити Lite", buyPro:"Купити Pro", buyYear:"Купити на рік",
       note:"Оплату приймає Paddle (paddle.com) — продавець за нашими замовленнями: картка, PayPal, Apple Pay або Google Pay.", terms:"Умови", refund:"Повернення", privacy:"Конфіденційність",
+      site:"Оплатіть тут — потім <a href=\"/download.html\">завантажте Ponimo</a> і увійдіть у програмі з <b>тією самою поштою</b>: тариф увімкнеться сам.",
       fromApp:"Відкрийте цю сторінку з програми Ponimo: кнопка <b>«⚡ Pro»</b> угорі вікна. Так оплата прив’яжеться до вашого комп’ютера.",
       soon:"Оплата скоро відкриється. Поки Ponimo можна користуватися безкоштовно — 1 година на місяць.",
       test:"🧪 Тестовий режим: гроші не списуються. Картка 4242 4242 4242 4242, термін будь-який майбутній, CVC будь-який.",
@@ -63,11 +64,13 @@ window.PONIMO_T = (function () {
       mo:" / mo", yr:" / yr", lite:"8 hours per month", pro:"25 hours per month", yearT:"Pro yearly", year:"25 hours per month · ≈ $6.6 per month",
       buyLite:"Buy Lite", buyPro:"Buy Pro", buyYear:"Buy yearly",
       note:"Payments are handled by Paddle (paddle.com), our Merchant of Record: card, PayPal, Apple Pay or Google Pay.", terms:"Terms", refund:"Refunds", privacy:"Privacy",
+      site:"Pay here, then <a href=\"/download.html\">download Ponimo</a> and sign in in the app with <b>the same email</b> — your plan turns on automatically.",
       fromApp:"Open this page from the Ponimo app: the <b>“⚡ Pro”</b> button at the top of the window. That links the payment to your computer.",
       soon:"Payments open soon. Meanwhile Ponimo is free — 1 hour per month.",
       test:"🧪 Test mode: no real charge. Card 4242 4242 4242 4242, any future date, any CVC.",
       opening:"Opening checkout…", fail:"Couldn't open checkout. Please try again in a minute or email us: valeriylevchenko17@gmail.com" },
-    ru: { fromApp:"Откройте эту страницу из программы Ponimo: кнопка <b>«⚡ Pro»</b> вверху окна. Так оплата привяжется к вашему компьютеру.",
+    ru: { site:"Оплатите здесь — потом <a href=\"/download.html\">скачайте Ponimo</a> и войдите в программе с <b>той же почтой</b>: тариф включится сам.",
+      fromApp:"Откройте эту страницу из программы Ponimo: кнопка <b>«⚡ Pro»</b> вверху окна. Так оплата привяжется к вашему компьютеру.",
       soon:"Оплата скоро откроется. Пока Ponimo можно пользоваться бесплатно — 1 час в месяц.",
       test:"🧪 Тестовый режим: деньги не списываются. Карта 4242 4242 4242 4242, срок любой будущий, CVC любой.",
       opening:"Открываю оплату…", fail:"Не получилось открыть оплату. Попробуйте ещё раз через минуту или напишите нам: valeriylevchenko17@gmail.com" }
@@ -99,9 +102,11 @@ window.PONIMO_T = (function () {
   function show(t) { msg.style.display = "block"; msg.innerHTML = t; }
   var buttons = document.querySelectorAll("button[data-plan]");
 
-  if (!/^[a-f0-9]{32,64}$/.test(device)) {
-    show(t("fromApp"));
-  }
+  var hasDevice = /^[a-f0-9]{32,64}$/.test(device);
+  // with Paddle you can buy straight from the website: the subscription is tied to the email
+  // entered at checkout, and the app picks it up after signing in with that email
+  var siteOk = !!(cfg && cfg.provider === "paddle");
+  if (!hasDevice) show(t(siteOk ? "site" : "fromApp"));
   if (!cfg || !cfg.api) {
     show(t("soon"));
     buttons.forEach(function (b) { b.disabled = true; b.style.opacity = .5; });
@@ -134,7 +139,7 @@ window.PONIMO_T = (function () {
     withPaddle(function () {
       var opts = {
         items: [{ priceId: price, quantity: 1 }],
-        customData: email ? { device: device, account: email } : { device: device },
+        customData: hasDevice ? (email ? { device: device, account: email } : { device: device }) : {},
         settings: { displayMode: "overlay", successUrl: "https://ponimo.app/thanks.html" }
       };
       if (email) opts.customer = { email: email };
@@ -144,8 +149,8 @@ window.PONIMO_T = (function () {
     }, function () { back(); show(t("fail")); });
   }
   function open(plan, btn) {
-    if (!/^[a-f0-9]{32,64}$/.test(device)) { show(t("fromApp")); return; }
     if (cfg.provider === "paddle") { openPaddle(plan, btn); return; }
+    if (!hasDevice) { show(t("fromApp")); return; }
     var old = btn ? btn.textContent : "";
     if (btn) { btn.disabled = true; btn.textContent = t("opening"); }
     fetch(cfg.api + "/v1/checkout", {
@@ -163,7 +168,7 @@ window.PONIMO_T = (function () {
     b.addEventListener("click", function () { open(b.getAttribute("data-plan"), b); });
   });
   var auto = q.get("plan");
-  if (auto && device && /^(lite|pro_m|pro_y)$/.test(auto)) {
+  if (auto && (hasDevice || siteOk) && /^(lite|pro_m|pro_y)$/.test(auto)) {
     var btn = document.querySelector('button[data-plan="' + auto + '"]');
     setTimeout(function () { open(auto, btn); }, 400);
   }
