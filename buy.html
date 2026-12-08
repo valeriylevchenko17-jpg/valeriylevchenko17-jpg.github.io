@@ -43,7 +43,7 @@ button:hover{filter:brightness(1.05)}
  <div class="plan"><h3 data-t="yearT">Pro на год</h3><div class="price">$79<small data-t="yr"> / год</small></div><div class="per" data-t="year">25 часов в месяц · ≈ $6.6 в месяц</div><button class="ghost" data-plan="pro_y" data-t="buyYear">Купить на год</button></div>
 </div>
 <div class="msg" id="msg"></div>
-<p class="note"><span data-t="note">Оплату принимает Creem (creem.io) — продавец по нашим заказам: карта, Apple Pay, Google Pay.</span> <a href="terms.html" style="color:#C6F36B" data-t="terms">Условия</a> · <a href="refund.html" style="color:#C6F36B" data-t="refund">Возврат</a> · <a href="privacy.html" style="color:#C6F36B" data-t="privacy">Конфиденциальность</a></p>
+<p class="note"><span data-t="note">Оплату принимает Paddle (paddle.com) — продавец по нашим заказам: карта, PayPal, Apple Pay или Google Pay.</span> <a href="terms.html" style="color:#C6F36B" data-t="terms">Условия</a> · <a href="refund.html" style="color:#C6F36B" data-t="refund">Возврат</a> · <a href="privacy.html" style="color:#C6F36B" data-t="privacy">Конфиденциальность</a></p>
 </main>
 <script>
 // RU / UA / EN: ?lang=, the choice saved on ponimo.app, or the browser language
@@ -53,7 +53,7 @@ window.PONIMO_T = (function () {
       launch:"🚀 Запуск: −50% на перший платіж Lite і Pro (місяць) для перших 100 покупців — знижка застосується сама.",
       mo:" / міс", yr:" / рік", lite:"8 годин на місяць", pro:"25 годин на місяць", yearT:"Pro на рік", year:"25 годин на місяць · ≈ $6.6 на місяць",
       buyLite:"Купити Lite", buyPro:"Купити Pro", buyYear:"Купити на рік",
-      note:"Оплату приймає Creem (creem.io) — продавець за нашими замовленнями: картка, Apple Pay, Google Pay.", terms:"Умови", refund:"Повернення", privacy:"Конфіденційність",
+      note:"Оплату приймає Paddle (paddle.com) — продавець за нашими замовленнями: картка, PayPal, Apple Pay або Google Pay.", terms:"Умови", refund:"Повернення", privacy:"Конфіденційність",
       fromApp:"Відкрийте цю сторінку з програми Ponimo: кнопка <b>«⚡ Pro»</b> угорі вікна. Так оплата прив’яжеться до вашого комп’ютера.",
       soon:"Оплата скоро відкриється. Поки Ponimo можна користуватися безкоштовно — 1 година на місяць.",
       test:"🧪 Тестовий режим: гроші не списуються. Картка 4242 4242 4242 4242, термін будь-який майбутній, CVC будь-який.",
@@ -62,7 +62,7 @@ window.PONIMO_T = (function () {
       launch:"🚀 Launch offer: 50% off the first payment of Lite and Pro (monthly) for the first 100 buyers — applied automatically.",
       mo:" / mo", yr:" / yr", lite:"8 hours per month", pro:"25 hours per month", yearT:"Pro yearly", year:"25 hours per month · ≈ $6.6 per month",
       buyLite:"Buy Lite", buyPro:"Buy Pro", buyYear:"Buy yearly",
-      note:"Payments are handled by Creem (creem.io), our Merchant of Record: card, Apple Pay, Google Pay.", terms:"Terms", refund:"Refunds", privacy:"Privacy",
+      note:"Payments are handled by Paddle (paddle.com), our Merchant of Record: card, PayPal, Apple Pay or Google Pay.", terms:"Terms", refund:"Refunds", privacy:"Privacy",
       fromApp:"Open this page from the Ponimo app: the <b>“⚡ Pro”</b> button at the top of the window. That links the payment to your computer.",
       soon:"Payments open soon. Meanwhile Ponimo is free — 1 hour per month.",
       test:"🧪 Test mode: no real charge. Card 4242 4242 4242 4242, any future date, any CVC.",
@@ -109,8 +109,43 @@ window.PONIMO_T = (function () {
   }
   if (cfg.discount) document.getElementById("launch").style.display = "block";
   if (cfg.env !== "live") show(t("test"));
+  // Paddle: the checkout opens right here (Paddle.js); device/account go along as customData,
+  // so the server knows whose subscription it is when Paddle reports the payment.
+  function withPaddle(cb, onErr) {
+    if (window.Paddle && window.Paddle.Checkout) return cb();
+    var s = document.createElement("script");
+    s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+    s.onload = function () {
+      try {
+        if (cfg.env !== "live") Paddle.Environment.set("sandbox");
+        Paddle.Initialize({ token: cfg.token });
+        cb();
+      } catch (e) { onErr(); }
+    };
+    s.onerror = onErr;
+    document.head.appendChild(s);
+  }
+  function openPaddle(plan, btn) {
+    var price = (cfg.prices || {})[plan];
+    if (!price) { show(t("fail")); return; }
+    var old = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = t("opening"); }
+    var back = function () { if (btn) { btn.disabled = false; btn.textContent = old; } };
+    withPaddle(function () {
+      var opts = {
+        items: [{ priceId: price, quantity: 1 }],
+        customData: email ? { device: device, account: email } : { device: device },
+        settings: { displayMode: "overlay", successUrl: "https://ponimo.app/thanks.html" }
+      };
+      if (email) opts.customer = { email: email };
+      if (cfg.discount && plan !== "pro_y") opts.discountCode = cfg.discount;
+      Paddle.Checkout.open(opts);
+      back();
+    }, function () { back(); show(t("fail")); });
+  }
   function open(plan, btn) {
     if (!/^[a-f0-9]{32,64}$/.test(device)) { show(t("fromApp")); return; }
+    if (cfg.provider === "paddle") { openPaddle(plan, btn); return; }
     var old = btn ? btn.textContent : "";
     if (btn) { btn.disabled = true; btn.textContent = t("opening"); }
     fetch(cfg.api + "/v1/checkout", {
